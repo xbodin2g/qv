@@ -1,0 +1,16 @@
+{
+  "name": "QV · Quoi Voir",
+  "short_name": "QV",
+  "description": "Films et séries en français selon l'humeur, le temps disponible, le moment et la période de l'année.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
