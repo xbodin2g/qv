@@ -1,7 +1,7 @@
 {
-  "name": "QV · quoi regarder",
+  "name": "QV · Quoi Voir",
   "short_name": "QV",
-  "description": "Films et séries en français selon l'humeur, le temps et le moment.",
+  "description": "Films et séries en français selon l'humeur, le temps disponible, le moment et la période de l'année.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
-<meta name="description" content="Films et séries en français selon l'humeur, le temps et le moment.">
-<title>QV · quoi regarder</title>
+<meta name="description" content="QV · Quoi Voir : films et séries en français selon l'humeur, le temps disponible, le moment et la période de l'année.">
+<title>QV · Quoi Voir</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -13,7 +13,7 @@
 :root{--bg:#0b0d12;--c:#151922;--c2:#1e2430;--t:#eef1f6;--m:#98a2b3;--a:#f5b342;--g:#3ddc97;--b:#2a3242}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:76px}
 header{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.92);backdrop-filter:blur(8px);padding:12px 16px;border-bottom:1px solid var(--b)}
-header h1{margin:0;font-size:19px}
+header h1{margin:0;font-size:19px;letter-spacing:1px}
 header p{margin:2px 0 0;font-size:12px;color:var(--m)}
 main{padding:14px 14px 20px;max-width:760px;margin:0 auto}
 section{display:none}section.on{display:block}
@@ -35,14 +35,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--a)}
 .card img{width:92px;height:138px;object-fit:cover;border-radius:9px;background:var(--c2);flex:0 0 auto}
 .card .ph{width:92px;height:138px;border-radius:9px;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 auto}
 .card .bd{min-width:0;flex:1}
-.card h3{margin:0 0 3px;font-size:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card h3{margin:0 0 3px;font-size:16px}
 .card h3 span{color:var(--m);font-weight:400;font-size:13px}
-.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:4px;background:#2a3242;color:#eef1f6;font-weight:600;letter-spacing:.3px}
-.badge.fr{background:#1a3a6b;color:#cfe2ff}
-.badge.vf{background:#16562a;color:#d7f5df}
-.badge.vf2{background:#2a3a1f;color:#d8e89a}
-.badge.holi{background:#6a1f4a;color:#ffd0ec}
-.badge.vac{background:#b45d00;color:#fff}
+.lane{display:inline-block;font-size:11px;color:var(--a);border:1px solid var(--b);border-radius:999px;padding:2px 8px;margin-bottom:5px}
 .meta{font-size:12.5px;color:var(--m);margin-bottom:5px}
 .why{font-size:12.5px;color:var(--g);margin-bottom:4px}
 .av{font-size:12.5px;color:var(--a);margin-bottom:7px}
@@ -73,7 +68,6 @@ input[type=text],input[type=password],input[type=search]{flex:1;min-width:0;back
 .spin{text-align:center;color:var(--m);padding:24px;font-size:14px}
 a{color:var(--a)}
 small.h{display:block;color:var(--m);font-size:12px;margin:6px 0 0}
-details summary{outline:none}
 </style>
 </head>
 <body>
@@ -87,15 +81,13 @@ details summary{outline:none}
   <div class="box"><input type="range" id="rTone" min="0" max="5" step="1">
   <div class="lbl"><span>Auto</span><span>Léger</span><span>Prenant</span></div>
   <div class="lbl" id="toneTxt"></div></div>
-  <details class="box" style="margin-top:14px"><summary style="cursor:pointer;font-size:14px;color:var(--m)">Plus d'options · public, pépites, déjà-vus, VF</summary>
+  <details class="box" style="margin-top:14px"><summary style="cursor:pointer;font-size:14px;color:var(--m)">Plus d'options · période, public, pépites, déjà-vus</summary>
+  <h2>Période de l'année</h2><div class="chips" id="cPer"></div>
   <h2>Avec qui ?</h2><div class="chips" id="cAud"></div>
   <h2>Déjà vus</h2><div class="chips" id="cSeen"></div>
   <h2>Découverte</h2><div class="chips" id="cOpt"></div>
-  <h2>Version française</h2><div class="chips" id="cVF"></div>
-  <h2>Places françaises (sur 5 titres)</h2><div class="chips" id="cFR"></div>
-  <h2>Période</h2><div class="chips" id="cPer"></div>
   </details>
-  <button class="go" id="go">🍿 Trouver quoi regarder</button>
+  <button class="go" id="go">🍿 Trouver quoi voir</button>
   <div id="res"></div>
 </section>
 <section id="v2">
@@ -114,25 +106,31 @@ details summary{outline:none}
   <small class="h">Enregistrée uniquement sur cet appareil, jamais dans le code ni sur GitHub. <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Obtenir une clé</a></small></div>
   <h2>Mes abonnements (France)</h2><div class="grid" id="prov"></div>
   <small class="h">Aucun sélectionné = recherche sur toutes les plateformes.</small>
-  <h2>Je suis en vacances</h2>
-  <div class="box"><label class="row" style="font-size:14px"><input type="checkbox" id="vacSw"> Oui, pas de travail demain</label>
-  <small class="h">Désactive les limites de durée en journée et la détection « mardi soir ».</small></div>
+  <h2>Places françaises sur 5</h2><div class="chips" id="cFr"></div>
+  <small class="h">Le reste de la sélection vient du vivier international, sans favoritisme. Un excellent film français peut aussi y entrer naturellement.</small>
+  <h2>Poids de l'ambiance de période</h2><div class="chips" id="cPerW"></div>
+  <small class="h">0 = ignorée. Au-delà, une place maximum sur 5 est réservée au thème de la période, et seulement s'il ne contredit pas ton humeur.</small>
+  <h2>Version française</h2>
+  <div class="box">
+  <label class="row" style="font-size:14px"><input type="checkbox" id="vfPref"> Privilégier la VF (bonus, sans exclure)</label>
+  <label class="row" style="font-size:14px;margin-top:8px"><input type="checkbox" id="vfOnly"> VF probable uniquement (filtre strict)</label>
+  <small class="h">TMDB ne publie pas les pistes audio : le badge VF est déduit des bandes-annonces françaises et des sorties en France. Vérifie sur la plateforme avant de lancer.</small></div>
   <h2>Mes goûts</h2><div class="grid" id="gAff"></div>
-  <small class="h">▫️ neutre · ❤️ j'aime · 🚫 j'évite. L'algorithme ajuste aussi selon tes notes.</small>
+  <small class="h">▫️ neutre · ❤️ j'aime · 🚫 j'évite. L'algorithme ajuste aussi seul selon tes notes.</small>
   <h2>Dépassement de durée autorisé</h2><div class="chips" id="cTol"></div>
   <h2>Contexte automatique</h2>
-  <div class="box"><label class="row" style="font-size:14px"><input type="checkbox" id="ctxSw"> Tenir compte du moment (heure + jour + férié)</label>
-  <small class="h">Un mardi soir : plus court et plus léger. Une veille de férié : comme un vendredi soir.</small></div>
+  <div class="box"><label class="row" style="font-size:14px"><input type="checkbox" id="ctxSw"> Tenir compte du moment (heure, jour, jours fériés)</label>
+  <small class="h">Un mardi soir : plus court et plus léger qu'un samedi ou une veille de jour férié.</small></div>
   <h2>Sauvegarde</h2>
   <div class="row"><button class="btn" id="exp">⬇️ Exporter</button><button class="btn" id="impB">⬆️ Importer</button><button class="btn" id="rst">🗑 Tout effacer</button>
   <input type="file" id="imp" accept="application/json" hidden></div>
   <small class="h">Ta liste et tes films vus vivent dans ce navigateur : exporte-les de temps en temps.</small>
   <h2>À propos</h2>
-  <small class="h">QV utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB. Disponibilités streaming fournies par JustWatch via TMDB. Les badges VF sont une estimation : TMDB ne fournit pas la piste audio réelle, qui est vérifiable sur la plateforme.</small>
+  <small class="h">QV utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB. Disponibilités streaming fournies par JustWatch via TMDB.</small>
 </section>
 </main>
 <nav>
-<button id="t1" data-t="1" class="on"><b>🍿</b>Séance</button>
+<button id="t1" data-t="1" class="on"><b>🍿</b>QV</button>
 <button id="t2" data-t="2"><b>🔖</b>Ma liste</button>
 <button id="t3" data-t="3"><b>✅</b>Vus</button>
 <button id="t4" data-t="4"><b>⚙️</b>Réglages</button>
@@ -142,9 +140,9 @@ details summary{outline:none}
 <script>
 'use strict';
 const API='https://api.themoviedb.org/3',IMG='https://image.tmdb.org/t/p/',LS='qv.v1';
-const DEF={key:'',prov:[],aff:{},tol:15,ctx:true,vac:false,seen:{},list:{},block:{},cool:{},
- form:{time:120,fmt:'auto',mood:'confort',aud:'solo',tone:0,gems:false,seenMode:'new',
-       vf:'bonus',frPlaces:1,per:'auto'}};
+const DEF={key:'',prov:[],aff:{},frSlots:1,perW:1,vfPref:true,vfOnly:false,vac:false,tol:15,ctx:true,kwc:{},
+ seen:{},list:{},block:{},cool:{},
+ form:{time:120,fmt:'auto',mood:'confort',aud:'solo',tone:0,gems:false,frOnly:false,seenMode:'new',per:'auto'}};
 let S=(function(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}'),s=Object.assign({},DEF,o);
  s.form=Object.assign({},DEF.form,o.form||{});return s}catch(e){return JSON.parse(JSON.stringify(DEF))}})();
 const save=()=>localStorage.setItem(LS,JSON.stringify(S));
@@ -183,120 +181,103 @@ const TIMES=[[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1 h 30'],
 const FMT=[['auto','Peu importe'],['movie','Film'],['tv','Série'],['mini','Mini-série']];
 const AUD=[['solo','Solo'],['couple','En couple'],['famille','En famille']];
 const SEENM=[['new','Jamais vus'],['any','Peu importe'],['rewatch','Soirée nostalgie']];
-const VFM=[['off','Ne rien changer'],['bonus','Privilégier VF (recommandé)'],['strict','VF uniquement']];
-const FRM=[[0,'Aucune'],[1,'1 place'],[2,'2 places'],[5,'5 places · 100 % FR']];
-const PER=[['auto','Auto'],[null,'Aucune'],['noel','Noël / fêtes'],['stval','Saint-Valentin'],['paques','Pâques'],['vac','Été / vacances'],['rentree','Rentrée'],['halloween','Halloween']];
 const HEAVY=/thriller|psycholog|serial killer|meurtre|murder|guerre|war|holocaust|trauma|deuil|grief|vengeance|revenge|kidnap|enlèvement|addict|dépress|depress|suicide|horreur|horror|slasher|survie|survival|huis clos|enquête|investigation|braquage|heist|espion|spy|dystop|apocalypt|mafia|torture|otage/i;
 const LIGHT=/feel.?good|comédie|comedy|romance|amitié|friendship|famille|family|vacances|holiday|noël|christmas|musique|music|danse|dance|cuisine|cooking|voyage|travel|mariage|wedding|enfance|childhood|chien|dog|chat|road trip|lycée/i;
+const PER=[
+ {id:'noel',l:'Noël',e:'🎄',kw:['christmas','santa claus','christmas tree'],rx:/noël|noel|christmas|réveillon|santa|père noël|sapin|lutin/i,like:{10751:.6,16:.5,35:.4,14:.3},dTone:-.3},
+ {id:'an',l:"Jour de l'An",e:'🥂',kw:["new year's eve",'new year'],rx:/nouvel an|new year|réveillon/i,like:{35:.6,10749:.4},dTone:-.2},
+ {id:'hiver',l:'Hiver',e:'❄️',kw:['winter','snow'],rx:/hiver|winter|neige|snow|montagne/i,like:{18:.3,10751:.3,12:.3},dTone:-.2},
+ {id:'valentin',l:'Saint-Valentin',e:'❤️',kw:["valentine's day",'romance'],rx:/valentin|valentine|romance|amour|love story/i,like:{10749:1,35:.4},dTone:-.3},
+ {id:'paques',l:'Pâques',e:'🐣',kw:['easter','spring'],rx:/pâques|easter|printemps|spring/i,like:{10751:.6,16:.5,12:.4},dTone:-.2},
+ {id:'ete',l:'Été',e:'☀️',kw:['summer','beach','road trip'],rx:/été|summer|plage|beach|vacances|vacation|road trip|camping/i,like:{12:.6,35:.5,878:.3},dTone:-.1},
+ {id:'halloween',l:'Halloween',e:'🎃',kw:['halloween','haunted house','witch'],rx:/halloween|horreur|horror|hanté|haunted|sorcière|witch|citrouille/i,like:{27:1,53:.6,14:.5},dTone:.4},
+ {id:'rentree',l:'Rentrée',e:'🎒',kw:['school','coming of age'],rx:/rentrée|école|school|lycée|collège/i,like:{35:.5,18:.4},dTone:-.2}];
 const mood=id=>MOODS.find(m=>m.id===id)||MOODS[6];
-// -------- Période & fériés FR --------
-function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),d2=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,d2)}
-function holidayName(d){
- const y=d.getFullYear(),mm=d.getMonth(),dd=d.getDate(),dow=d.getDay();
- const pasq=easter(y),pasqM=pasq.getMonth(),pasqD=pasq.getDate();
- const diff=(new Date(y,mm,dd)-pasq)/86400000;
- // jours fériés fixes
- if(mm===0&&dd===1)return {k:'nouvelan',l:'Jour de l\'An',eve:new Date(y,0,1)};
- if(mm===4&&dd===1)return {k:'travail',l:'Fête du Travail',eve:new Date(y,4,1)};
- if(mm===4&&dd===8)return {k:'victoire',l:'Victoire 1945'};
- if(mm===6&&dd===14)return {k:'bastille',l:'Fête nationale'};
- if(mm===7&&dd===15)return {k:'assomption',l:'Assomption'};
- if(mm===10&&dd===1)return {k:'toussaint',l:'Toussaint'};
- if(mm===10&&dd===11)return {k:'armistice',l:'Armistice'};
- if(mm===11&&dd===25)return {k:'noel',l:'Noël'};
- if(mm===11&&dd===26)return {k:'lendnoel',l:'Lendemain de Noël'};
- if(mm===11&&dd===31)return {k:'stsylvestre',l:'Saint-Sylvestre'};
- // fériés variables (ascension +39, pentecôte +49, paques 0)
- if(mm===pasqM&&dd===pasqD)return {k:'paques',l:'Dimanche de Pâques'};
- if(Math.abs(diff-39)<1)return {k:'ascension',l:'Ascension'};
- if(Math.abs(diff-49)<1)return {k:'pentecote',l:'Dimanche de Pentecôte'};
- if(Math.abs(diff-50)<1)return {k:'pentecote',l:'Lundi de Pentecôte'};
- // veilles de férié
- const next=new Date(y,mm,dd+1),nmm=next.getMonth(),ndd=next.getDate();
- if(nmm===0&&ndd===1)return {k:'eve',l:'Veille du Jour de l\'An'};
- if(nmm===4&&ndd===1)return {k:'eve',l:'Veille de la Fête du Travail'};
- if(nmm===10&&ndd===11)return {k:'eve',l:'Veille de l\'Armistice'};
- if(nmm===11&&ndd===25)return {k:'eve',l:'Veille de Noël'};
- if(nmm===11&&ndd===31)return {k:'eve',l:'Veille du Jour de l\'An'};
- // ascension + vendredi = pont
- if(Math.abs(diff-39)<4){const asc=new Date(pasq.getTime()+39*86400000);const dAsc=new Date(y,asc.getMonth(),asc.getDate());const diffAsc=(d-dAsc)/86400000;if(diffAsc===1||diffAsc===3)return {k:'pont',l:'Pont de l\'Ascension'}}
+function easter(y){
+ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+ h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+ mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+ return new Date(y,mo-1,da);
+}
+function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function feries(y){
+ const e=easter(y);
+ return [new Date(y,0,1),addDays(e,1),new Date(y,4,1),new Date(y,4,8),addDays(e,39),addDays(e,50),
+  new Date(y,6,14),new Date(y,7,15),new Date(y,10,1),new Date(y,10,11),new Date(y,11,25)].map(d=>d.toDateString());
+}
+const isFerie=d=>feries(d.getFullYear()).indexOf(d.toDateString())>=0;
+function autoPeriod(){
+ const d=new Date(),md=(d.getMonth()+1)*100+d.getDate(),e=easter(d.getFullYear()),
+ dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-e)/86400000);
+ const P=id=>PER.find(p=>p.id===id);
+ if(md>=1201&&md<=1226)return P('noel');
+ if(md>=1227||md<=102)return P('an');
+ if(md>=1015&&md<=1102)return P('halloween');
+ if(md>=207&&md<=215)return P('valentin');
+ if(Math.abs(dd)<=7)return P('paques');
+ if(md>=701&&md<=831)return P('ete');
+ if(md>=901&&md<=920)return P('rentree');
+ if(md>=103&&md<=228)return P('hiver');
  return null;
 }
-function periodOf(d){
- const mm=d.getMonth(),dd=d.getDate(),hol=holidayName(d);
- if(hol){
-  if(['noel','lendnoel','nouvelan','stsylvestre'].includes(hol.k))return {k:'noel',l:'🎄 '+hol.l};
-  if(['stvalentine','stval'].includes(hol.k))return {k:'stval',l:'💌 '+hol.l};
-  if(hol.k==='paques')return {k:'paques',l:'🥚 '+hol.l};
-  if(['ascension','pont','pentecote'].includes(hol.k))return {k:'vac',l:'🌿 '+hol.l};
-  if(['eve'].includes(hol.k))return {k:'eve',l:'🕯 '+hol.l};
+function resolvePeriod(f){
+ if(f.per==='off')return null;
+ if(f.per&&f.per!=='auto')return PER.find(p=>p.id===f.per)||null;
+ return autoPeriod();
+}
+function perCompatible(p,m){
+ if(!p||S.perW<=0)return false;
+ for(const g in p.like){if((m.no[g]||0)>=.7)return false}
+ return true;
+}
+async function periodKw(p){
+ if(S.kwc[p.id]&&S.kwc[p.id].length)return S.kwc[p.id];
+ const ids=[];
+ for(const q of p.kw.slice(0,3)){
+  try{const r=await tmdb('/search/keyword',{query:q,language:'en-US'});
+   if(r.results&&r.results[0])ids.push(r.results[0].id)}catch(e){}
  }
- if(mm===1&&(dd>=7&&dd<=15))return {k:'stval',l:'💌 Saint-Valentin'};
- const pasq=easter(d.getFullYear());const dPasq=(d-pasq)/86400000;
- if(dPasq>=-2&&dPasq<=7)return {k:'paques',l:'🥚 Pâques'};
- if(mm===8||(mm===7&&dd>=15)||((mm===6&&dd>=14)))return {k:'vac',l:'☀️ Vacances d\'été'};
- if(mm===8&&dd>=1&&dd<=20)return {k:'rentree',l:'🎒 Rentrée'};
- if((mm===9&&dd>=15)||(mm===10&&dd<=2))return {k:'halloween',l:'🎃 Halloween'};
- if(mm===11&&dd>=1)return {k:'noel',l:'🎄 Avent'};
- return null;
+ if(ids.length){S.kwc[p.id]=ids;save()}
+ return ids;
 }
-// -------- Contexte --------
 function ctxNow(){
- const d=new Date(),h=d.getHours(),w=d.getDay();let k=1,dt=0,txt;
- const hol=holidayName(d),per=periodOf(d);
- if(S.vac){txt='en vacances';k=1;dt=0;return {k,k,dTone:dt,txt,h,w,per,hol}}
+ const d=new Date(),h=d.getHours(),w=d.getDay(),mo=d.getMonth();let k=1,dt=0,txt;
  if(h<5){k=.7;dt=-.9;txt='nuit blanche'}
  else if(h<11){k=.7;dt=-.9;txt='matin'}
  else if(h<14){k=.75;dt=-.6;txt='pause déjeuner'}
  else if(h<18){k=1;dt=-.1;txt='après-midi'}
  else if(h<22){k=1;dt=.3;txt='soirée'}
  else{k=.75;dt=-.7;txt='fin de soirée'}
- if(hol){
-  if(['noel','lendnoel','nouvelan','stsylvestre','bastille','toussaint','assomption','armistice','travail','victoire','ascension','pentecote','pont','paques'].includes(hol.k)){
-   txt='jour férié · '+hol.l;
-   if(w===0||w===6)k=1.05;
-   else k=1.05;dt+=.2;
-   if(hol.k==='noel'||hol.k==='lendnoel')dt=.3;
-  }else if(hol.k==='eve'){txt=hol.l;dt+=.3;k=1.05}
- }
- if(w===5&&h>=18){k=1.05;dt+=.3;if(!hol)txt='vendredi soir'}
- else if(w===6){k=1.05;dt+=.2;if(!hol)txt='samedi'}
- else if(w===0&&h>=18){k=.85;dt-=.4;if(!hol)txt='dimanche soir'}
- else if(w===0){k=1;if(!hol)txt='dimanche'}
- else{k=.85;dt-=.2;if(!hol)txt='jour de semaine'}
- return {k,dTone:dt,txt,h,w,per,hol};
+ let j;
+ if(S.vac){k=Math.max(k,1);dt=Math.max(dt,0);j='vacances'}
+ else if(isFerie(d)){k=Math.max(k,1.05);dt+=.2;j='jour férié'}
+ else if(isFerie(addDays(d,1))&&h>=17){k=1.05;dt+=.3;j='veille de férié'}
+ else if(w===5&&h>=18){k=1.05;dt+=.3;j='vendredi soir'}
+ else if(w===6){k=1.05;dt+=.2;j='samedi'}
+ else if(w===0&&h>=18){k=.85;dt-=.4;j='dimanche soir'}
+ else if(w===0){k=1;j='dimanche'}
+ else if(mo===6||mo===7){k=Math.max(k,.95);j='semaine d\'été'}
+ else{k=.85;dt-=.2;j='jour de semaine'}
+ return {k:k,dTone:dt,txt:j+' · '+txt,h:h,w:w};
 }
 function targets(f){
- const c=ctxNow(),m=mood(f.mood),hard=f.time+(f.time>=240?90:S.tol);
+ const c=ctxNow(),m=mood(f.mood),hard=f.time+(f.time>=240?90:S.tol),per=resolvePeriod(f);
+ const per2=per&&perCompatible(per,m)?per:null;
  let ideal=f.time,tone=f.tone>0?f.tone:m.tone;
- if(S.ctx&&!S.vac){ideal=cl(Math.round(f.time*c.k),20,hard);tone=cl(tone+c.dTone,1,5)}
+ if(S.ctx){ideal=cl(Math.round(f.time*c.k),20,hard);tone=cl(tone+c.dTone,1,5)}
+ if(per2)tone=cl(tone+per2.dTone*(S.perW/3),1,5);
  if(f.aud==='famille')tone=cl(tone-.6,1,4);
- return {hard,ideal,tone,c,m};
-}
-// -------- VF --------
-function vfOf(it){
- const ol=it.original_language||'';
- const pc=(it.production_countries||[]).map(c=>c.iso_3166_1);
- const sl=(it.spoken_languages||[]).map(x=>x.iso_639_1);
- const vids=((it.videos&&it.videos.results)||[]).filter(v=>v.site==='YouTube');
- const tr=vids.find(v=>v.type==='Trailer'&&v.iso_639_1==='fr');
- const trName=(tr&&tr.name)||'';
- const hasVFKw=/\bVF\b|\(VF\)|- VF/.test(trName);
- if(ol==='fr')return {l:'VF',s:3,badge:'vf',txt:'Film francophone'};
- if(hasVFKw)return {l:'VF ✓',s:2.7,badge:'vf',txt:'Bande-annonce VF disponible'};
- if(tr&&tr.iso_639_1==='fr')return {l:'VF probable',s:2,badge:'vf2',txt:'Audio VF détecté sur la bande-annonce'};
- if(pc.includes('FR')||sl.includes('fr'))return {l:'FR ?',s:1.5,badge:'fr',txt:'Production française ou tournage FR'};
- return {l:'VF ?',s:.4,badge:'',txt:'Version française à vérifier sur la plateforme'};
+ return {hard:hard,ideal:ideal,tone:tone,c:c,m:m,per:per2};
 }
 const rtOf=it=>it.runtime||(it.episode_run_time&&it.episode_run_time[0])||0;
 const gids=it=>it.genre_ids||(it.genres||[]).map(g=>g.id);
 const months=at=>at?(Date.now()-at)/2629800000:0;
 const tonLbl=v=>v<=2?'léger':v<=3?'posé':v<=4?'prenant':'très intense';
-function toneOf(it,gs){
+const kwTxt=it=>{const k=(it.keywords&&(it.keywords.keywords||it.keywords.results))||[];
+ return (it.overview||'')+' '+k.map(x=>x.name).join(' ')};
+function toneOf(txt,gs){
  let s=0,w=0;gs.forEach((g,i)=>{const v=TONE[g];if(v){const k=i===0?1.6:1;s+=v*k;w+=k}});
  let t=w?s/w:3;
- const kw=(it.keywords&&(it.keywords.keywords||it.keywords.results))||[];
- const txt=(it.overview||'')+' '+kw.map(k=>k.name).join(' ');
  if(HEAVY.test(txt))t+=.5;if(LIGHT.test(txt))t-=.5;
  return cl(t,1,5);
 }
@@ -316,27 +297,35 @@ function qual(v,c,pop){
  return cl((q-5.4)/2.4,0,1)*.85+cl(Math.log10(1+(pop||0))/3,0,1)*.15;
 }
 function affS(gs){if(!gs.length)return .5;let s=0;gs.forEach(g=>s+=(S.aff[g]||0));return cl(.5+(s/gs.length)/6,0,1)}
-function frS(it){
- if(it.original_language==='fr')return 1;
- const oc=it.origin_country||(it.production_countries||[]).map(c=>c.iso_3166_1);
- return (oc||[]).indexOf('FR')>=0?.85:0;
+function vfInfo(it){
+ if(it.original_language==='fr')return {s:1,tag:'VF',why:'Œuvre francophone'};
+ const v=((it.videos&&it.videos.results)||[]).filter(x=>x.iso_639_1==='fr');
+ if(v.some(x=>/\bvf\b|version française/i.test(x.name||'')))return {s:1,tag:'VF ✓',why:'Bande-annonce VF recensée'};
+ if(v.some(x=>/vost/i.test(x.name||'')))return {s:.7,tag:'VF probable',why:'Sortie française documentée'};
+ if(v.length)return {s:.8,tag:'VF probable',why:'Bande-annonce en audio français'};
+ const rd=((it.release_dates&&it.release_dates.results)||[]).find(r=>r.iso_3166_1==='FR');
+ if(rd&&(rd.release_dates||[]).length)return {s:.6,tag:'VF probable',why:'Sortie officielle en France'};
+ const cr=((it.content_ratings&&it.content_ratings.results)||[]).find(r=>r.iso_3166_1==='FR');
+ if(cr)return {s:.6,tag:'VF probable',why:'Diffusion française recensée'};
+ return {s:.35,tag:'VF ?',why:'Doublage non documenté dans TMDB'};
 }
 function avail(it){
  const wp=it['watch/providers'],w=(wp&&wp.results&&wp.results.FR)||null;
- if(!w)return {s:.2,txt:'Streaming FR inconnu',list:[],link:null};
+ if(!w)return {s:.2,txt:'Streaming FR inconnu',link:null};
  const flat=(w.flatrate||[]).concat(w.free||[],w.ads||[]);
  const mine=flat.filter(p=>S.prov.indexOf(p.provider_id)>=0);
- if(mine.length)return {s:1,txt:'Sur '+mine.map(p=>p.provider_name).join(', '),list:mine,link:w.link};
- if(!S.prov.length)return {s:flat.length?.7:.3,txt:flat.length?'Sur '+flat.slice(0,3).map(p=>p.provider_name).join(', '):(w.rent?'Location / achat':'Pas de streaming FR'),list:flat,link:w.link};
- if(flat.length)return {s:.3,txt:'Sur '+flat.slice(0,2).map(p=>p.provider_name).join(', ')+' (hors abos)',list:flat,link:w.link};
- return {s:.1,txt:w.rent?'Location / achat uniquement':'Indisponible en streaming',list:[],link:w.link};
+ if(mine.length)return {s:1,txt:'Sur '+mine.map(p=>p.provider_name).join(', '),link:w.link};
+ if(!S.prov.length)return {s:flat.length ? .7 : .3,txt:flat.length?'Sur '+flat.slice(0,3).map(p=>p.provider_name).join(', '):(w.rent?'Location / achat':'Pas de streaming FR'),link:w.link};
+ if(flat.length)return {s:.3,txt:'Sur '+flat.slice(0,2).map(p=>p.provider_name).join(', ')+' (hors abos)',link:w.link};
+ return {s:.1,txt:w.rent?'Location / achat uniquement':'Indisponible en streaming',link:w.link};
 }
-function score(it,f,t,via){
- const gs=canon(gids(it)),rt=rtOf(it),est=toneOf(it,gs),av=avail(it),ty=it._type||'movie',key=km(ty,it.id);
- const seen=S.seen[key],liked=seen&&seen.n>=4,va=it.vote_average||0,vc=it.vote_count||0,vf=vfOf(it);
+function score(it,f,t){
+ const gs=canon(gids(it)),rt=rtOf(it),txt=kwTxt(it),est=toneOf(txt,gs),av=avail(it),vf=vfInfo(it),
+  ty=it._type||'movie',key=km(ty,it.id);
+ const seen=S.seen[key],liked=seen&&seen.n>=4,va=it.vote_average||0,vc=it.vote_count||0;
  const p={humeur:30*moodFit(gs,f.mood),ton:18*cl(1-Math.abs(t.tone-est)/2.2,0,1),temps:13*timeFit(rt,t.hard,t.ideal),
-  note:12*qual(va,vc,it.popularity),gouts:10*affS(gs),fr:6*(f.frPlaces>0?1:0)*frS(it),vf:3*vf.s*.33,dispo:7*av.s};
- let b=Math.random()*3.5;
+  note:12*qual(va,vc,it.popularity),gouts:10*affS(gs),dispo:7*av.s,vf:S.vfPref?6*vf.s:3};
+ let b=Math.random()*3;
  const gem=f.gems&&vc>=40&&vc<=1200&&va>=6.8;
  if(gem)b+=4;
  if(S.list[key])b+=6;
@@ -345,23 +334,26 @@ function score(it,f,t,via){
  if(f.aud==='couple'&&gs.indexOf(10749)>=0)b+=2;
  if(ty==='tv'&&f.time<=45)b+=4;
  if(ty==='movie'&&f.time>=120)b+=2;
- if(f.vf==='strict'&&vf.s<1.5)b-=50;
- if(f.vf==='bonus')b+=vf.s*1.2;
+ let perHit=false;
+ if(t.per&&S.perW>0){
+  perHit=t.per.rx.test(txt);
+  if(perHit)b+=2*S.perW;
+  let a=0;gs.forEach(g=>a+=(t.per.like[g]||0));
+  b+=cl(a,0,1.5)*S.perW;
+ }
  let tot=b;Object.keys(p).forEach(k=>tot+=p[k]);
  const rz=[];
  if(p.humeur>=17)rz.push([p.humeur,'Humeur « '+t.m.l+' » : '+gs.slice(0,2).map(g=>G[g]).join(' / ')]);
  if(p.ton>=13)rz.push([p.ton,'Scénario '+tonLbl(est)]);
  if(p.temps>=10&&rt)rz.push([p.temps,fm(rt)+' : rentre dans tes '+fm(f.time)]);
  if(p.note>=9)rz.push([p.note,'Très bien noté ('+va.toFixed(1)+'/10)']);
- if(p.fr>=4)rz.push([p.fr,'Cinéma français 🇫🇷']);
  if(av.s===1)rz.push([12,av.txt]);
+ if(perHit)rz.push([10,t.per.e+' Période : '+t.per.l]);
  if(gem)rz.push([9,'Pépite méconnue ('+vc+' votes)']);
  if(S.list[key])rz.push([11,'Déjà dans ta liste']);
  if(f.seenMode==='rewatch'&&seen)rz.push([13,'Vu il y a '+Math.round(months(seen.at))+' mois'+(liked?', tu avais adoré':'')]);
- if(via==='fr')rz.push([15,'Sélection française']);
- if(via==='per')rz.push([15,'Sélection « '+t.c.per.l+' »']);
  rz.sort((x,y)=>y[0]-x[0]);
- return {tot,p,gs,rt,est,av,vf,rz:rz.slice(0,3).map(x=>x[1]),key};
+ return {tot:tot,p:p,gs:gs,rt:rt,est:est,av:av,vf:vf,key:key,rz:rz.slice(0,3).map(x=>x[1])};
 }
 function snap(it){return {id:it.id,type:it._type||'movie',title:it.title||it.name||'',year:(it.release_date||it.first_air_date||'').slice(0,4),
  poster:it.poster_path||'',gi:gids(it),rt:rtOf(it),va:it.vote_average||0,vc:it.vote_count||0,pop:it.popularity||0,
@@ -369,118 +361,116 @@ function snap(it){return {id:it.id,type:it._type||'movie',title:it.title||it.nam
 function unsnap(s){return {id:s.id,_type:s.type,title:s.title,name:s.title,release_date:s.year+'-01-01',first_air_date:s.year+'-01-01',
  poster_path:s.poster,genre_ids:s.gi,runtime:s.type==='movie'?s.rt:0,episode_run_time:s.type==='tv'?[s.rt]:[],
  vote_average:s.va,vote_count:s.vc,popularity:s.pop,original_language:s.ol,origin_country:s.oc,overview:s.ov}}
-const RES=new Map(),SEARCH=new Map(),CACHE=new Map();let PV=[];
-const details=(ty,id)=>tmdb('/'+ty+'/'+id,{append_to_response:ty==='movie'?'keywords,watch/providers,videos,credits,release_dates,spoken_languages':'keywords,watch/providers,videos,credits,content_ratings,spoken_languages'});
-async function poolFor(f,t,via){
- const gs=Object.keys(t.m.like).filter(k=>t.m.like[k]>=.6).map(Number);
- const base={watch_region:'FR',include_adult:false,page:1};
- if(S.prov.length){base.with_watch_providers=S.prov.join('|');base.with_watch_monetization_types='flatrate|free|ads'}
- const Q=[],wantM=f.fmt==='auto'||f.fmt==='movie',wantT=f.fmt!=='movie';
- if(wantM){
-  const m1=Object.assign({},base,{region:'FR','with_runtime.lte':t.hard,'with_runtime.gte':Math.min(40,t.hard),
-   sort_by:'popularity.desc','vote_count.gte':f.gems?40:150,with_genres:gs.join('|')});
-  if(f.aud==='famille'){m1.certification_country='FR';m1['certification.lte']='12';m1.without_genres='27,53'}
-  Q.push(['movie',m1]);
-  Q.push(['movie',Object.assign({},m1,{sort_by:'vote_average.desc','vote_count.gte':600})]);
-  if(via==='fr'){
-   Q.push(['movie',Object.assign({},m1,{with_original_language:'fr','vote_count.gte':20,sort_by:'vote_average.desc'})]);
-   Q.push(['movie',Object.assign({},m1,{with_origin_country:'FR','vote_count.gte':10,with_genres:'',sort_by:'popularity.desc'})]);
-  }
- }
- if(wantT){
-  const t1=Object.assign({},base,{without_genres:TVEX+(f.aud==='famille'?',27':''),'with_runtime.lte':Math.max(25,t.hard),
-   'with_runtime.gte':10,sort_by:'popularity.desc','vote_count.gte':f.gems?20:80,with_genres:toTv(gs).join('|')});
-  if(f.fmt==='mini')t1.with_type=2;
-  Q.push(['tv',t1]);
-  if(f.fmt!=='auto')Q.push(['tv',Object.assign({},t1,{sort_by:'vote_average.desc','vote_count.gte':400})]);
-  if(via==='fr')Q.push(['tv',Object.assign({},t1,{with_original_language:'fr','vote_count.gte':10,sort_by:'vote_average.desc'})]);
- }
- if(via==='per'&&t.c.per){
-  const pk=t.c.per.k;
-  const kwMap={noel:['christmas','xmas','santa','holiday','new year'],stval:['valentine','romance','love'],paques:['easter','spring break'],vac:['summer vacation','road trip','vacation','beach','travel','camping'],rentree:['back to school','college'],halloween:['halloween','pumpkin','haunted']};
-  const kws=kwMap[pk]||[];
-  if(kws.length){
-   try{const ids=await Promise.all(kws.map(k=>tmdb('/search/keyword',{query:k}).then(r=>(r.results||[]).slice(0,2).map(x=>x.id))));
-    const flat=[...new Set(ids.flat())].slice(0,4);
-    if(flat.length){
-     const p1=Object.assign({},base,{with_keywords:flat.join(','),'vote_count.gte':80,sort_by:'vote_average.desc'});
-     Q.push(['movie',p1]);Q.push(['tv',p1]);
-    }
-   }catch(e){}
-  }
- }
- const rs=await Promise.allSettled(Q.map(q=>tmdb('/discover/'+q[0],q[1])));
- const pool=[];
- rs.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value.results)r.value.results.forEach(x=>{x._type=Q[i][0];pool.push(x)})});
- return pool;
-}
+const RES=new Map(),SEARCH=new Map(),CACHE=new Map();let PV=[],SCORE_PER=null;
+const details=(ty,id)=>tmdb('/'+ty+'/'+id,{include_video_language:'fr,en',
+ append_to_response:ty==='movie'?'keywords,watch/providers,videos,credits,release_dates':'keywords,watch/providers,videos,credits,content_ratings'});
 async function recommend(f,t){
- let pool=[];
+ const lanes={core:[],fr:[],per:[]};
  if(f.seenMode==='rewatch'){
-  pool=Object.keys(S.seen).map(k=>S.seen[k]&&S.seen[k].snap?unsnap(S.seen[k].snap):null).filter(Boolean);
-  pool=pool.filter(x=>{
+  const pool=Object.keys(S.seen).map(k=>S.seen[k]&&S.seen[k].snap?unsnap(S.seen[k].snap):null).filter(Boolean);
+  lanes.core=pool.filter(x=>{
    if(f.fmt==='movie'&&x._type!=='movie')return false;
    if((f.fmt==='tv'||f.fmt==='mini')&&x._type!=='tv')return false;
    const rt=rtOf(x);if(rt&&rt>t.hard)return false;
    return !S.block[km(x._type,x.id)];
   });
-  if(!pool.length)throw new Error('Rien à revoir avec ces critères. Marque d\'abord des titres dans l\'onglet Vus.');
+  if(!lanes.core.length)throw new Error('Rien à revoir avec ces critères. Marque d\'abord des titres comme vus dans l\'onglet Vus.');
  }else{
-  const pCore=await poolFor(f,t,'core');
-  const pFR=(f.frPlaces>0)?await poolFor(f,t,'fr'):[];
-  const pPer=(f.per!=='off'&&t.c.per)?await poolFor(f,t,'per'):[];
-  pool=[...pCore.map(x=>({x,v:'core'})),...pFR.map(x=>({x,v:'fr'})),...pPer.map(x=>({x,v:'per'}))];
-  if(!pool.length)throw new Error('Aucun résultat. Élargis la durée ou change d\'humeur.');
+  const gs=Object.keys(t.m.like).filter(k=>t.m.like[k]>=.6).map(Number);
+  const base={watch_region:'FR',include_adult:false,page:1};
+  if(S.prov.length){base.with_watch_providers=S.prov.join('|');base.with_watch_monetization_types='flatrate|free|ads'}
+  const wantM=f.fmt==='auto'||f.fmt==='movie',wantT=f.fmt!=='movie';
+  const mb={region:'FR','with_runtime.lte':t.hard,'with_runtime.gte':Math.min(40,t.hard),
+   sort_by:'popularity.desc','vote_count.gte':f.gems?40:150,with_genres:gs.join('|')};
+  if(f.aud==='famille'){mb.certification_country='FR';mb['certification.lte']='12';mb.without_genres='27,53'}
+  const tb={without_genres:TVEX+(f.aud==='famille'?',27':''),'with_runtime.lte':Math.max(25,t.hard),
+   'with_runtime.gte':10,sort_by:'popularity.desc','vote_count.gte':f.gems?20:80,with_genres:toTv(gs).join('|')};
+  if(f.fmt==='mini')tb.with_type=2;
+  if(f.fmt==='auto'&&f.time>=100)tb['vote_count.gte']=300;
+  const Q=[];
+  const add=(lane,ty,extra)=>Q.push([lane,ty,Object.assign({},base,ty==='movie'?mb:tb,extra||{})]);
+  add('core','movie',f.frOnly?{with_original_language:'fr','vote_count.gte':20}:null);
+  add('core','movie',Object.assign({sort_by:'vote_average.desc','vote_count.gte':600},f.frOnly?{with_original_language:'fr','vote_count.gte':60}:{}));
+  if(wantT)add('core','tv',f.frOnly?{with_original_language:'fr','vote_count.gte':10}:null);
+  if(!f.frOnly&&S.frSlots>0){
+   if(wantM){add('fr','movie',{with_original_language:'fr','vote_count.gte':20});
+    add('fr','movie',{with_original_language:'fr','vote_count.gte':60,sort_by:'vote_average.desc'})}
+   if(wantT)add('fr','tv',{with_original_language:'fr','vote_count.gte':10});
+  }
+  const perOn=perCompatible(t.per,t.m);
+  let kw=[];
+  if(perOn)kw=await periodKw(t.per);
+  if(perOn&&kw.length){
+   const ex={with_keywords:kw.join('|'),'vote_count.gte':15,with_genres:gs.join('|')};
+   if(f.frOnly)ex.with_original_language='fr';
+   if(wantM)add('per','movie',ex);
+   if(wantT)add('per','tv',Object.assign({},ex,{with_genres:toTv(gs).join('|')}));
+  }
+  const use=Q.filter(q=>q[1]==='movie'?wantM:wantT);
+  const rs=await Promise.allSettled(use.map(q=>tmdb('/discover/'+q[1],q[2])));
+  const dupe=new Set();
+  rs.forEach((r,i)=>{
+   if(r.status!=='fulfilled'||!r.value.results)return;
+   const lane=use[i][0],ty=use[i][1];
+   r.value.results.forEach(x=>{
+    const k=km(ty,x.id);
+    if(dupe.has(k))return;
+    dupe.add(k);x._type=ty;lanes[lane].push(x);
+   });
+  });
+  if(!lanes.core.length&&!lanes.fr.length&&!lanes.per.length){
+   const bad=rs.find(r=>r.status==='rejected');
+   throw new Error(bad?bad.reason.message:'Aucun résultat. Élargis la durée ou change d\'humeur.');
+  }
  }
- const now=Date.now(),u=new Map();
- pool.forEach(o=>{const x=o.x,k=km(x._type,x.id);
-  if(S.block[k])return;if(S.cool[k]&&S.cool[k]>now)return;
-  if(f.seenMode==='new'&&S.seen[k])return;
-  if(!u.has(k))u.set(k,{x,v:o.v});});
- pool=[...u.values()];
- if(!pool.length)throw new Error('Tout est déjà vu ou écarté. Essaie « Soirée nostalgie ».');
- pool.forEach(o=>{o.s=score(o.x,f,t,o.v).tot});
- pool.sort((a,b)=>b.s-a.s);
- const top=pool.slice(0,14).map(o=>o.x),dd=await Promise.allSettled(top.map(x=>details(x._type,x.id)));
- top.forEach((x,i)=>{if(dd[i].status==='fulfilled'){const ty=x._type;Object.assign(x,dd[i].value);x._type=ty}});
- const withVia=pool.slice(0,14).map(o=>({it:o.x,v:o.v,sc:score(o.x,f,t,o.v)})).sort((a,b)=>b.sc.tot-a.sc.tot);
- // sélection : 3 core + 1 FR + 1 période, sans dépasser 5
- const out=[];let nFR=0,nPer=0;const maxFR=Math.min(f.frPlaces,2),maxPer=(f.per!=='off'&&t.c.per)?1:0;
- const take=(via)=>{for(const c of withVia){if(c.v!==via||out.find(o=>o.it.id===c.it.id))continue;if(via==='fr'&&nFR>=maxFR)break;if(via==='per'&&nPer>=maxPer)break;out.push(c);if(via==='fr')nFR++;if(via==='per')nPer++;}}
- take('core');
- if(maxFR>0)take('fr');
- if(maxPer>0)take('per');
- take('core');
- // diversification par genre principal
- const cnt={};const final=[];
- for(const c of out){const g=c.sc.gs[0]||0;if((cnt[g]||0)>=2)continue;cnt[g]=(cnt[g]||0)+1;final.push(c);if(final.length>=5)break}
- for(const c of out){if(final.length>=5)break;if(final.indexOf(c)<0)final.push(c)}
- return final.slice(0,5);
+ const now=Date.now(),keep=x=>{const k=km(x._type,x.id);
+  if(S.block[k])return false;if(S.cool[k]&&S.cool[k]>now)return false;
+  if(f.seenMode==='new'&&S.seen[k])return false;return true};
+ ['core','fr','per'].forEach(l=>{lanes[l]=lanes[l].filter(keep)});
+ if(!lanes.core.length&&!lanes.fr.length&&!lanes.per.length)
+  throw new Error('Tout est déjà vu ou écarté. Essaie « Soirée nostalgie » ou élargis tes critères.');
+ const rank=a=>a.map(x=>({x:x,s:score(x,f,t).tot})).sort((p,q)=>q.s-p.s).map(o=>o.x);
+ const sel={core:rank(lanes.core).slice(0,9),fr:rank(lanes.fr).slice(0,6),per:rank(lanes.per).slice(0,5)};
+ const cand=[].concat(sel.core,sel.fr,sel.per);
+ const dd=await Promise.allSettled(cand.map(x=>details(x._type,x.id)));
+ cand.forEach((x,i)=>{if(dd[i].status==='fulfilled'){const ty=x._type;Object.assign(x,dd[i].value);x._type=ty}});
+ const mk=(a,l)=>a.map(x=>({it:x,sc:score(x,f,t),lane:l})).filter(c=>!S.vfOnly||c.sc.vf.s>=.6).sort((p,q)=>q.sc.tot-p.sc.tot);
+ const C=mk(sel.core,'core'),F=mk(sel.fr,'fr'),P=mk(sel.per,'per');
+ const nPer=P.length?1:0,nFr=f.frOnly?0:cl(S.frSlots,0,2),nCore=Math.max(2,5-nPer-nFr);
+ const out=[],used=new Set(),cnt={};
+ const take=(arr,n,div)=>{let c=0;
+  for(const x of arr){
+   if(used.has(x.sc.key))continue;
+   if(div){const g=x.sc.gs[0]||0;if((cnt[g]||0)>=2)continue;cnt[g]=(cnt[g]||0)+1}
+   used.add(x.sc.key);out.push(x);c++;if(c>=n)break;
+  }};
+ take(C,nCore,true);take(F,nFr,false);take(P,nPer,false);
+ const all=C.concat(F,P).sort((p,q)=>q.sc.tot-p.sc.tot);
+ for(const x of all){if(out.length>=5)break;if(!used.has(x.sc.key)){used.add(x.sc.key);out.push(x)}}
+ if(!out.length)throw new Error('Aucun titre ne passe les filtres (VF stricte ?). Assouplis les réglages.');
+ out.sort((p,q)=>q.sc.tot-p.sc.tot);
+ return out;
 }
 const po=(it,w)=>it.poster_path?'<img loading="lazy" src="'+IMG+w+it.poster_path+'" alt="">':'<div class="ph">🎬</div>';
 function cardHTML(c){
- const it=c.it,s=c.sc,ty=it._type||'movie',yr=(it.release_date||it.first_air_date||'').slice(0,4),vf=s.vf;
- const meta=[ty==='tv'?'Série':'Film',yr,s.rt?(ty==='tv'?fm(s.rt)+'/ép.':fm(s.rt)):'','★'+(it.vote_average||0).toFixed(1)].filter(Boolean).join(' · ');
+ const it=c.it,s=c.sc,ty=it._type||'movie',yr=(it.release_date||it.first_air_date||'').slice(0,4);
+ const meta=[ty==='tv'?'Série':'Film',yr,s.rt?(ty==='tv'?fm(s.rt)+'/ép.':fm(s.rt)):'','★'+(it.vote_average||0).toFixed(1),s.vf.tag].filter(Boolean).join(' · ');
  const gl=s.gs.slice(0,3).map(g=>G[g]).filter(Boolean).join(' · ');
- let badges='';
- if(vf.l==='VF')badges+='<span class="badge vf">VF</span>';
- else if(vf.l==='VF ✓')badges+='<span class="badge vf">VF ✓</span>';
- else if(vf.l==='VF probable')badges+='<span class="badge vf2">VF probable</span>';
- else if(frS(it)>0)badges+='<span class="badge fr">🇫🇷 FR</span>';
- return '<article class="card" data-k="'+s.key+'">'+po(it,'w342')+'<div class="bd"><h3>'+esc(it.title||it.name||'Sans titre')+' '+badges+' <span>'+yr+'</span></h3>'+
+ const badge=c.lane==='fr'?'<div class="lane">🇫🇷 Découverte française</div>':
+  (c.lane==='per'&&SCORE_PER?'<div class="lane">'+SCORE_PER.e+' Ambiance '+SCORE_PER.l+'</div>':'');
+ return '<article class="card" data-k="'+s.key+'">'+po(it,'w342')+'<div class="bd">'+badge+'<h3>'+esc(it.title||it.name||'Sans titre')+'</h3>'+
  '<div class="meta">'+esc(meta)+(gl?'<br>'+esc(gl):'')+'</div><div class="why">✓ '+s.rz.map(esc).join(' · ')+'</div>'+
- '<div class="av">'+esc(s.av.txt)+' · '+esc(vf.txt)+'</div><div class="acts"><button data-a="seen">✅ Déjà vu</button><button data-a="list">🔖 Ma liste</button>'+
- '<button data-a="skip">🔄 Pas ce soir</button><button data-a="no">🚫 Jamais</button><button data-a="info">ℹ️ Infos</button></div></div></article>';
+ '<div class="av">'+esc(s.av.txt)+'</div><div class="acts"><button data-a="seen">✅ Déjà vu</button><button data-a="list">🔖 Ma liste</button>'+
+ '<button data-a="skip">🔄 Pas maintenant</button><button data-a="no">🚫 Jamais</button><button data-a="info">ℹ️ Infos</button></div></div></article>';
 }
 async function run(){
  if(!S.key){toast('Ajoute ta clé TMDB dans Réglages');tab(4);return}
- const f=S.form,t=targets(f);
+ const f=S.form,t=targets(f);SCORE_PER=t.per;
  $('#res').innerHTML='<div class="spin">🍿 Je cherche…</div>';$('#go').disabled=true;
  try{
   const out=await recommend(f,t);RES.clear();out.forEach(c=>RES.set(c.sc.key,c));
-  const pL=t.c.per?(' · '+t.c.per.l):'';
-  $('#res').innerHTML='<h2>'+out.length+' idées · '+esc(t.c.txt)+pL+'</h2>'+out.map(cardHTML).join('')+
-   '<button class="btn" id="again" style="width:100%;margin-top:4px">🔄 Autres idées</button>';
+  $('#res').innerHTML='<h2>'+out.length+' idées · '+esc(t.c.txt)+(t.per?' · '+t.per.e+' '+esc(t.per.l):'')+'</h2>'+
+   out.map(cardHTML).join('')+'<button class="btn" id="again" style="width:100%;margin-top:4px">🔄 Autres idées</button>';
   $('#again').onclick=run;
  }catch(e){$('#res').innerHTML='<p class="empty">'+esc(e.message)+'</p>'}
  $('#go').disabled=false;
@@ -501,8 +491,8 @@ function renderLists(){
  const L=Object.keys(S.list).filter(k=>S.list[k]&&S.list[k].snap).sort((a,b)=>S.list[b].at-S.list[a].at);
  const V=Object.keys(S.seen).filter(k=>S.seen[k]&&S.seen[k].snap).sort((a,b)=>S.seen[b].at-S.seen[a].at);
  $('#n2').textContent=L.length;$('#n3').textContent=V.length;
- $('#l2').innerHTML=L.length?L.map(k=>rowHTML(S.list[k].snap,k,'list')).join(''):'<p class="empty">Ta liste est vide.</p>';
- $('#l3').innerHTML=V.length?V.map(k=>rowHTML(S.seen[k].snap,k,'seen')).join(''):'<p class="empty">Aucun titre marqué comme vu.</p>';
+ $('#l2').innerHTML=L.length?L.map(k=>rowHTML(S.list[k].snap,k,'list')).join(''):'<p class="empty">Ta liste est vide. Ajoute des titres depuis les recommandations ou la recherche.</p>';
+ $('#l3').innerHTML=V.length?V.map(k=>rowHTML(S.seen[k].snap,k,'seen')).join(''):'<p class="empty">Aucun titre marqué comme vu. Commence par tes films préférés : ils servent de base aux soirées nostalgie.</p>';
 }
 async function doSearch(q,kind){
  const box=$(kind==='list'?'#s2':'#s3');
@@ -529,7 +519,7 @@ async function openSheet(it){
  const sh=$('#sheet');sh.classList.add('on');sh.innerHTML='<div class="in"><div class="spin">Chargement…</div></div>';
  let d=it;
  if(!d.genres){try{const ty=it._type||'movie';d=await details(ty,it.id);d._type=ty}catch(e){sh.innerHTML='<div class="in"><p class="empty">'+esc(e.message)+'</p><button class="btn" data-x="1">Fermer</button></div>';return}}
- const ty=d._type||'movie',k=km(ty,d.id),gs=canon(gids(d)),rt=rtOf(d),av=avail(d),yr=(d.release_date||d.first_air_date||'').slice(0,4),vf=vfOf(d);
+ const ty=d._type||'movie',k=km(ty,d.id),gs=canon(gids(d)),rt=rtOf(d),av=avail(d),vf=vfInfo(d),yr=(d.release_date||d.first_air_date||'').slice(0,4);
  CACHE.set(k,d);
  let cert='';
  if(ty==='movie'){const r=((d.release_dates&&d.release_dates.results)||[]).find(x=>x.iso_3166_1==='FR');if(r)cert=(r.release_dates||[]).map(x=>x.certification).filter(Boolean)[0]||''}
@@ -537,19 +527,21 @@ async function openSheet(it){
  const crew=ty==='movie'?((d.credits&&d.credits.crew)||[]).filter(x=>x.job==='Director').map(x=>x.name).slice(0,2).join(', '):((d.created_by||[]).map(x=>x.name).slice(0,2).join(', '));
  const cast=((d.credits&&d.credits.cast)||[]).slice(0,5).map(x=>x.name).join(', ');
  const vids=((d.videos&&d.videos.results)||[]).filter(v=>v.site==='YouTube');
- const tr=vids.find(v=>v.iso_639_1==='fr'&&v.type==='Trailer')||vids.find(v=>v.type==='Trailer')||vids[0];
+ const frv=vids.filter(v=>v.iso_639_1==='fr');
+ const tr=frv.find(v=>/\bvf\b/i.test(v.name||''))||frv[0]||vids.find(v=>v.type==='Trailer')||vids[0];
  const wp=(d['watch/providers']&&d['watch/providers'].results&&d['watch/providers'].results.FR)||{};
  const LBL={flatrate:'Abonnement',free:'Gratuit',ads:'Gratuit avec pub',rent:'Location',buy:'Achat'};
  const pb=['flatrate','free','ads','rent','buy'].map(t=>{const l=wp[t]||[];return l.length?'<div class="meta"><b>'+LBL[t]+' :</b> '+esc(l.slice(0,6).map(p=>p.provider_name).join(', '))+'</div>':''}).join('');
+ const vlist=frv.slice(0,3).map(v=>esc(v.name||'Vidéo')).join(' · ');
  const se=S.seen[k];
  const stars=[1,2,3,4,5].map(n=>'<button class="chip'+(se&&se.n===n?' on':'')+'" data-star="'+n+'" data-k="'+k+'">'+n+' ★</button>').join('');
  sh.innerHTML='<div class="in"><h3>'+esc(d.title||d.name)+' <span style="color:var(--m);font-size:14px">'+yr+'</span></h3>'+
  '<div class="meta">'+esc([ty==='tv'?'Série':'Film',ty==='tv'?((d.number_of_seasons||'?')+' saisons · '+(d.number_of_episodes||'?')+' ép.'):'',rt?fm(rt):'',cert?'Public : '+cert:'',gs.map(g=>G[g]).filter(Boolean).join(' · '),'★'+(d.vote_average||0).toFixed(1)+' ('+(d.vote_count||0)+' votes)'].filter(Boolean).join(' · '))+'</div>'+
- '<div class="meta"><b>Version :</b> '+esc(vf.l)+' — '+esc(vf.txt)+'</div>'+
  (crew?'<div class="meta">De '+esc(crew)+'</div>':'')+(cast?'<div class="meta">Avec '+esc(cast)+'</div>':'')+
+ '<div class="meta"><b>'+vf.tag+'</b> — '+esc(vf.why)+(vlist?'<br>Vidéos FR : '+vlist:'')+'</div>'+
  '<p>'+esc(d.overview||'Pas de synopsis en français pour ce titre.')+'</p>'+pb+
- (av.link?'<p><a href="'+esc(av.link)+'" target="_blank" rel="noopener">▶ Ouvrir sur la plateforme</a></p>':'')+
- (tr?'<p><a href="https://www.youtube.com/watch?v='+esc(tr.key)+'" target="_blank" rel="noopener">🎞 Bande-annonce</a>'+(tr.name?' ('+esc(tr.name)+')':'')+'</p>':'')+
+ (av.link?'<p><a href="'+esc(av.link)+'" target="_blank" rel="noopener">▶ Ouvrir sur la plateforme (pistes audio)</a></p>':'')+
+ (tr?'<p><a href="https://www.youtube.com/watch?v='+esc(tr.key)+'" target="_blank" rel="noopener">🎞 Bande-annonce</a></p>':'')+
  '<h2>Ma note (elle affine l\'algorithme)</h2><div class="chips">'+stars+'</div>'+
  '<div class="row" style="margin-top:14px"><button class="btn p" data-a2="'+(se?'unsee':'seen')+'" data-k="'+k+'">'+(se?'↩️ Marquer non vu':'✅ Marquer comme vu')+'</button>'+
  '<button class="btn" data-a2="list" data-k="'+k+'">🔖 Ma liste</button><button class="btn" data-x="1">Fermer</button></div></div>';
@@ -564,7 +556,7 @@ function chips(sel,items,get,set){
  const e=$(sel);
  e.innerHTML=items.map(i=>'<button class="chip'+(get()===i[0]?' on':'')+'" data-v="'+i[0]+'">'+i[1]+'</button>').join('');
  e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;let v=b.dataset.v;
-  if(v==='true'||v==='false')v=(v==='true');else if(v==='null'||v==='')v=null;else if(!isNaN(+v))v=+v;
+  if(v==='true'||v==='false')v=(v==='true');else if(v!==''&&!isNaN(+v))v=+v;
   set(v);save();chips(sel,items,get,set);ctxLine()};
 }
 function moods(){
@@ -573,10 +565,15 @@ function moods(){
  e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.form.mood=b.dataset.v;save();moods();ctxLine()};
 }
 function toggles(sel,defs){
- const e=$(sel),draw=()=>e.innerHTML=defs.map(d=>'<button class="chip'+(S.form[d.k]?' on':'')+'" data-k="'+d.k+'">'+d.l+'</button>').join('');
+ const e=$(sel),draw=()=>e.innerHTML=defs.map(d=>'<button class="chip'+(d.get()?' on':'')+'" data-i="'+d.i+'">'+d.l+'</button>').join('');
  draw();
- e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.form[b.dataset.k]=!S.form[b.dataset.k];save();draw()};
+ e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const d=defs[+b.dataset.i];d.set(!d.get());save();draw();ctxLine()};
 }
+const OPT=[
+ {i:0,l:'💎 Pépites méconnues',get:()=>S.form.gems,set:v=>S.form.gems=v},
+ {i:1,l:'🇫🇷 100 % français',get:()=>S.form.frOnly,set:v=>S.form.frOnly=v},
+ {i:2,l:'🏖️ Je suis en vacances',get:()=>S.vac,set:v=>S.vac=v}];
+const PERCH=[['auto','Auto'],['off','Aucune']].concat(PER.map(p=>[p.id,p.e+' '+p.l]));
 const prRank=p=>(p.display_priorities&&p.display_priorities.FR)||p.display_priority||999;
 async function loadProv(){
  try{const r=await tmdb('/watch/providers/movie',{watch_region:'FR'});
@@ -589,15 +586,16 @@ function renderProv(){
 }
 function renderSet(){
  $('#keyIn').value=S.key;
- $('#ctxSw').checked=S.ctx;
- $('#vacSw').checked=S.vac;
+ $('#vfPref').checked=S.vfPref;$('#vfOnly').checked=S.vfOnly;$('#ctxSw').checked=S.ctx;
+ chips('#cFr',[['0','0 · aucune'],['1','1 sur 5'],['2','2 sur 5']],()=>String(S.frSlots),v=>S.frSlots=+v);
+ chips('#cPerW',[[0,'0 · off'],[1,'1 · léger'],[2,'2 · marqué'],[3,'3 · fort']],()=>S.perW,v=>S.perW=v);
  chips('#cTol',[[0,'Strict'],[15,'+15 min'],[30,'+30 min']],()=>S.tol,v=>S.tol=v);
  $('#gAff').innerHTML=GKEYS.map(g=>{const v=S.aff[g]||0;return '<div class="gAff"><span>'+G[g]+'</span><button data-g="'+g+'">'+(v>.5?'❤️':v<-.5?'🚫':'▫️')+'</button></div>'}).join('');
  renderProv();
 }
 function ctxLine(){
- const t=targets(S.form);const p=S.ctx?t.c.per:'';
- $('#ctxline').textContent=(S.ctx?'🕒 '+t.c.txt:'')+(p?' · '+p.l:'')+(S.vac?' · 🏖 vacances':'')+' · idéal ~'+fm(t.ideal)+' · ton '+tonLbl(t.tone);
+ const t=targets(S.form),p=t.per;
+ $('#ctxline').textContent=(S.ctx?'🕒 '+t.c.txt:'Contexte off')+(p?' · '+p.e+' '+p.l:'')+' · idéal ~'+fm(t.ideal)+' · ton '+tonLbl(t.tone);
 }
 document.body.addEventListener('click',async ev=>{
  const b=ev.target.closest('button');if(!b)return;
@@ -646,10 +644,8 @@ function init(){
  chips('#cFmt',FMT,()=>S.form.fmt,v=>S.form.fmt=v);
  chips('#cAud',AUD,()=>S.form.aud,v=>S.form.aud=v);
  chips('#cSeen',SEENM,()=>S.form.seenMode,v=>S.form.seenMode=v);
- chips('#cVF',VFM,()=>S.form.vf,v=>S.form.vf=v);
- chips('#cFR',FRM,()=>S.form.frPlaces,v=>S.form.frPlaces=v);
- chips('#cPer',PER,()=>S.form.per,v=>S.form.per=v);
- moods();toggles('#cOpt',[{k:'gems',l:'💎 Pépites méconnues'}]);
+ chips('#cPer',PERCH,()=>S.form.per,v=>S.form.per=v);
+ moods();toggles('#cOpt',OPT);
  const r=$('#rTone'),upd=()=>{$('#toneTxt').textContent=S.form.tone?('Ton choisi : '+tonLbl(S.form.tone)):'Auto : selon humeur + moment'};
  r.value=S.form.tone;upd();
  r.oninput=()=>{S.form.tone=+r.value;save();upd();ctxLine()};
@@ -660,8 +656,9 @@ function init(){
  $('#q3').onkeydown=e=>{if(e.key==='Enter')doSearch($('#q3').value,'seen')};
  $('#keySave').onclick=async()=>{S.key=$('#keyIn').value.trim();save();
   try{await tmdb('/configuration');toast('Clé validée ✅');await loadProv();tab(1)}catch(e){toast(e.message)}};
+ $('#vfPref').onchange=e=>{S.vfPref=e.target.checked;save()};
+ $('#vfOnly').onchange=e=>{S.vfOnly=e.target.checked;save()};
  $('#ctxSw').onchange=e=>{S.ctx=e.target.checked;save();ctxLine()};
- $('#vacSw').onchange=e=>{S.vac=e.target.checked;save();ctxLine()};
  $('#exp').onclick=()=>{const o=Object.assign({},S);delete o.key;
   const u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download='qv-sauvegarde.json';a.click();URL.revokeObjectURL(u);toast('Sauvegarde téléchargée')};
